@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: na-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: na-web
+  template:
+    metadata:
+      labels:
+        app: na-web
+    spec:
+      containers:
+        - name: na-web
+          image: nour13245/na-web:1.0
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: na-web
+spec:
+  selector:
+    app: na-web
+  ports:
+    - port: 80
+      targetPort: 80

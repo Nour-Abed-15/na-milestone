@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: na-cert
+spec:
+  secretName: na-tls
+  dnsNames:
+    - na-milestone.duckdns.org
+  issuerRef:
+    name: duckdns-letsencrypt-prod
+    kind: ClusterIssuer
